@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="장애물을 피해 끝없이 달리는 간단한 자동차 운전 게임"
+    />
+    <meta name="theme-color" content="#07111f" />
+    <title>Neon Drive</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="top-bar">
+        <div class="brand" aria-label="Neon Drive">
+          <span class="brand-mark"></span>
+          <span>NEON DRIVE</span>
+        </div>
+        <button class="sound-button" id="soundButton" type="button" aria-label="사운드 켜기">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9v6h4l5 4V5L8 9H4Z"></path>
+            <path class="sound-wave" d="M16 8.5a5 5 0 0 1 0 7"></path>
+            <path class="sound-wave" d="M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+          </svg>
+        </button>
+      </header>
+
+      <section class="game-stage" id="gameStage" aria-label="자동차 운전 게임">
+        <canvas id="gameCanvas" aria-label="게임 화면"></canvas>
+
+        <div class="hud" aria-live="polite">
+          <div class="score-block">
+            <span class="hud-label">SCORE</span>
+            <strong id="score">00000</strong>
+          </div>
+          <div class="speed-block">
+            <span class="hud-label">SPEED</span>
+            <strong><span id="speed">120</span><small> km/h</small></strong>
+          </div>
+        </div>
+
+        <div class="start-screen overlay" id="startScreen">
+          <div class="eyebrow">ENDLESS HIGHWAY</div>
+          <h1>밤을 가르고<br /><em>끝없이 달려라</em></h1>
+          <p>차량을 피하고, 연료통을 모아 보너스 점수를 획득하세요.</p>
+          <button class="primary-button" id="startButton" type="button">
+            <span>DRIVE</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6"></path>
+            </svg>
+          </button>
+          <div class="controls-hint">
+            <span><kbd>←</kbd><kbd>→</kbd> 방향키</span>
+            <i></i>
+            <span>화면 좌우 터치</span>
+          </div>
+        </div>
+
+        <div class="game-over-screen overlay is-hidden" id="gameOverScreen">
+          <div class="crash-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 4 3 42h42L24 4Z"></path>
+              <path d="M24 17v12M24 35v1"></path>
+            </svg>
+          </div>
+          <div class="eyebrow danger">RUN ENDED</div>
+          <h2>GAME OVER</h2>
+          <div class="result-grid">
+            <div>
+              <span>이번 점수</span>
+              <strong id="finalScore">0</strong>
+            </div>
+            <div>
+              <span>최고 점수</span>
+              <strong id="bestScore">0</strong>
+            </div>
+          </div>
+          <button class="primary-button" id="restartButton" type="button">
+            <span>다시 달리기</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 7v5h-5"></path>
+              <path d="M19 12a7 7 0 1 0-1.8 4.7"></path>
+            </svg>
+          </button>
+          <p class="restart-hint"><kbd>Space</kbd> 키로도 다시 시작</p>
+        </div>
+
+        <div class="touch-controls" aria-hidden="true">
+          <button id="leftButton" type="button" tabindex="-1" aria-label="왼쪽으로 이동">
+            <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+          <button id="rightButton" type="button" tabindex="-1" aria-label="오른쪽으로 이동">
+            <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </div>
+      </section>
+
+      <footer>
+        <span>AVOID TRAFFIC</span>
+        <span class="footer-line"></span>
+        <span>SURVIVE THE NIGHT</span>
+      </footer>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>

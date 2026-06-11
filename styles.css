@@ -1,0 +1,480 @@
+@import url("https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+KR:wght@400;600;700;800&display=swap");
+
+:root {
+  color-scheme: dark;
+  --ink: #eef8ff;
+  --muted: #7f95aa;
+  --cyan: #55eaff;
+  --blue: #207cff;
+  --danger: #ff4568;
+  --panel: rgba(6, 17, 30, 0.84);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 115%, rgba(24, 101, 174, 0.32), transparent 48%),
+    linear-gradient(180deg, #06101d 0%, #02070d 100%);
+  color: var(--ink);
+  font-family: "Noto Sans KR", sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+}
+
+.game-shell {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  width: min(100%, 620px);
+  height: 100dvh;
+  min-height: 520px;
+  margin: 0 auto;
+  padding: max(16px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom));
+}
+
+.top-bar,
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-family: "Chakra Petch", sans-serif;
+  letter-spacing: 0.12em;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.brand-mark {
+  width: 22px;
+  height: 12px;
+  background: var(--cyan);
+  clip-path: polygon(0 0, 100% 0, 70% 100%, 0 100%);
+  box-shadow: 0 0 18px var(--cyan);
+}
+
+.sound-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  padding: 9px;
+  border: 1px solid rgba(116, 205, 255, 0.16);
+  border-radius: 50%;
+  background: rgba(7, 23, 39, 0.7);
+  cursor: pointer;
+}
+
+.sound-button svg {
+  fill: var(--muted);
+  stroke: var(--muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.sound-button:not(.is-on) .sound-wave {
+  display: none;
+}
+
+.sound-button.is-on svg {
+  fill: var(--cyan);
+  stroke: var(--cyan);
+}
+
+.game-stage {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid rgba(119, 208, 255, 0.14);
+  border-radius: 10px;
+  background: #07111d;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.46),
+    inset 0 0 40px rgba(53, 158, 236, 0.05);
+}
+
+.game-stage::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.52);
+  content: "";
+  pointer-events: none;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hud {
+  position: absolute;
+  z-index: 4;
+  top: 22px;
+  right: 22px;
+  left: 22px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.score-block,
+.speed-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.speed-block {
+  align-items: flex-end;
+}
+
+.hud-label {
+  color: var(--muted);
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.hud strong {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 18px rgba(85, 234, 255, 0.28);
+}
+
+.hud small {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0;
+}
+
+.overlay {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 28px;
+  background:
+    linear-gradient(180deg, rgba(3, 10, 18, 0.15), rgba(3, 10, 18, 0.9)),
+    radial-gradient(circle at 50% 45%, rgba(8, 38, 61, 0.18), transparent 55%);
+  text-align: center;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.overlay.is-hidden {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  color: var(--cyan);
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.38em;
+}
+
+.eyebrow.danger {
+  margin: 12px 0 8px;
+  color: var(--danger);
+}
+
+h1,
+h2 {
+  margin: 0;
+  font-family: "Noto Sans KR", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  line-height: 1.08;
+}
+
+h1 {
+  font-size: clamp(40px, 10vw, 62px);
+}
+
+h1 em {
+  color: transparent;
+  background: linear-gradient(100deg, var(--cyan), #98bfff);
+  background-clip: text;
+  font-style: normal;
+}
+
+h2 {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: clamp(42px, 12vw, 70px);
+  letter-spacing: -0.035em;
+}
+
+.start-screen > p {
+  margin: 18px 0 30px;
+  color: #98a9b9;
+  font-size: 14px;
+}
+
+.primary-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 190px;
+  min-height: 54px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 3px;
+  background: linear-gradient(100deg, #24c8ed, #2785f4);
+  box-shadow: 0 12px 35px rgba(28, 155, 232, 0.28);
+  color: #02101a;
+  font-family: "Chakra Petch", "Noto Sans KR", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.primary-button:hover {
+  box-shadow: 0 15px 42px rgba(42, 194, 245, 0.4);
+  transform: translateY(-2px);
+}
+
+.primary-button:active {
+  transform: translateY(1px);
+}
+
+.primary-button svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.controls-hint {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 24px;
+  color: #72879a;
+  font-size: 10px;
+}
+
+.controls-hint span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.controls-hint i {
+  width: 1px;
+  height: 10px;
+  background: #344759;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid #4b6175;
+  border-radius: 3px;
+  background: rgba(10, 29, 46, 0.8);
+  box-shadow: inset 0 -2px rgba(0, 0, 0, 0.2);
+  color: #9bb2c6;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 10px;
+}
+
+.crash-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+}
+
+.crash-icon svg {
+  width: 48px;
+  fill: rgba(255, 69, 104, 0.12);
+  stroke: var(--danger);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  filter: drop-shadow(0 0 14px rgba(255, 69, 104, 0.4));
+}
+
+.result-grid {
+  display: grid;
+  width: min(100%, 330px);
+  grid-template-columns: 1fr 1fr;
+  margin: 22px 0 24px;
+  border-top: 1px solid rgba(132, 177, 207, 0.15);
+  border-bottom: 1px solid rgba(132, 177, 207, 0.15);
+}
+
+.result-grid div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+
+.result-grid div + div {
+  border-left: 1px solid rgba(132, 177, 207, 0.15);
+}
+
+.result-grid span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.result-grid strong {
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+}
+
+.restart-hint {
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.touch-controls {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  bottom: 18px;
+  left: 18px;
+  display: none;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.touch-controls button {
+  display: grid;
+  width: 64px;
+  height: 54px;
+  border: 1px solid rgba(121, 213, 255, 0.22);
+  border-radius: 6px;
+  background: rgba(4, 15, 27, 0.56);
+  place-items: center;
+  pointer-events: auto;
+  backdrop-filter: blur(4px);
+}
+
+.touch-controls svg {
+  width: 24px;
+  fill: none;
+  stroke: rgba(211, 244, 255, 0.68);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+footer {
+  justify-content: center;
+  gap: 12px;
+  min-height: 36px;
+  color: #405469;
+  font-size: 8px;
+}
+
+.footer-line {
+  width: 28px;
+  height: 1px;
+  background: #283c50;
+}
+
+@media (pointer: coarse), (max-width: 700px) {
+  .game-shell {
+    width: 100%;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .top-bar,
+  footer {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .game-stage {
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .touch-controls {
+    display: flex;
+  }
+}
+
+@media (max-height: 650px) {
+  .game-shell {
+    min-height: 430px;
+    padding-top: 6px;
+    padding-bottom: 4px;
+  }
+
+  .top-bar {
+    min-height: 40px;
+  }
+
+  footer {
+    display: none;
+  }
+
+  .overlay {
+    padding-top: 28px;
+    padding-bottom: 24px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .start-screen > p {
+    margin: 10px 0 18px;
+  }
+
+  .controls-hint {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
